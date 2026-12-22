@@ -14,5 +14,13 @@
   "action": {
     "default_popup": "pop-up/pop-up.html",
     "default_icon": "assets/icon-128.png"
-  }
+  },
+
+  "content_scripts": [
+    {
+      "js": ["scripts/content.js"],
+      "css": ["styles/content.css"],
+      "matches": ["https://extranet.ifc.fr/app/notes*"]
+    }
+  ]
 }
