@@ -11,50 +11,90 @@ function comma2dot(input) {
   return Number((input + "").replace(",", "."));
 }
 
+function dot2comma(input) {
+  return (input + "").replace(".", ",");
+}
+
 let totalPoints = 0;
+let totalClassPoints = 0;
 let totalCoeff = 0;
+
+
+////////////////////////////////////////////////////////////////////////////////////////////
 
 for (const row of allRows) {
     // cellules
     const cells = row.querySelectorAll("td");
     const noteCell = cells[4];
+    const classNoteCell = cells[5];
     const coeffCell = cells[6];
 
     const note = comma2dot(noteCell.textContent);
+    const classNote = comma2dot(classNoteCell.textContent);
     const coeff = comma2dot(coeffCell.textContent);
 
     totalPoints += note * coeff;
+    totalClassPoints += classNote * coeff;
     totalCoeff += coeff;
 }
 
 const moy = totalPoints / totalCoeff;
+const classMoy = totalClassPoints / totalCoeff;
 
 const printMoy = document.createElement("p");
 printMoy.classList.add("better-ifc-moyenne");
-printMoy.textContent = "Moyenne générale : " + moy.toFixed(2);
+printMoy.textContent = "Moyenne générale : " + dot2comma(moy.toFixed(2));
+
+const classPrintMoy = document.createElement("p");
+classPrintMoy.classList.add("better-ifc-moyenne-classe");
+classPrintMoy.textContent = "Moyenne générale de la classe : " + dot2comma(classMoy.toFixed(2));
 
 const moyLocation = document.querySelector(".dataTables_info");
 moyLocation.insertAdjacentElement("beforebegin", printMoy);
+moyLocation.insertAdjacentElement("beforebegin", classPrintMoy);
+
+////////////////////////////////////////////////////////////////////////////////////////////
 
 
 const parMatiere = new Map();
 
 for (const row of allRows) {
-    const cells = row.querySelectorAll("td");
-    const noteCell = cells[4];
-    const coeffCell = cells[6];
-    const matiere = cells[2].textContent;
+  // cellules  
+  const cells = row.querySelectorAll("td");
+  
+  const dateCell = cells[0];
+  const intituleCell = cells[1];
+  const matiereCell = cells[2];
+  const typeCell = cells[3]
+  const noteCell = cells[4];
+  const moyclasseCell = cells[5];
+  const coeffCell = cells[6];
+  
+  const date = dateCell.textContent;
+  const intitule = intituleCell.textContent;
+  const matiere = matiereCell.textContent;
+  const type = typeCell.textContent;
+  const note = comma2dot(noteCell.textContent);
+  const moyClasse = comma2dot(moyclasseCell.textContent);
+  const coeff = comma2dot(coeffCell.textContent);
+  
 
-    const note = comma2dot(noteCell.textContent);
-    const coeff = comma2dot(coeffCell.textContent);
-
+  const objNotes = {
+    date: date,
+    intitulé: intitule,
+    type: type,
+    note: note,
+    moyenneClasse: moyClasse,
+    coeff: coeff
+  };
+  
   if (!parMatiere.has(matiere)) {
-    parMatiere.set(matiere, { points: 0, coeffs: 0 });
+    parMatiere.set(matiere, { notes: [] });
   }
 
-  parMatiere.get(matiere).points += note * coeff;
-  parMatiere.get(matiere).coeffs += coeff;
+  parMatiere.get(matiere).notes.push(objNotes);
 }
+
 
 // création nouveau tableau classé par matières
 
@@ -63,23 +103,40 @@ newTable.classList.add("table", "table-striped", "table-condensed");
 const tableBody = document.createElement("tbody");
 
 for (const [matiere, data] of parMatiere) {
-  const ntRow = document.createElement("tr");
+  let points = 0;
+  let coeff = 0;
 
+  for (const note of data.notes) {
+    points += note.note * note.coeff
+    coeff += note.coeff
+  }
+  const moy= points / coeff;
+
+  // tableau
+  const ligneMatiere = document.createElement("tr");
   const cellMatiere = document.createElement("td");
   cellMatiere.textContent = matiere;
+  const cellMoy = document.createElement("td");
+  cellMoy.textContent = dot2comma(moy.toFixed(2));
 
-  const matiereMoy = data.points / data.coeffs;
-  const cellMoyenne = document.createElement("td");
-  cellMoyenne.textContent = matiereMoy.toFixed(2);
+  ligneMatiere.appendChild(cellMatiere);
+  ligneMatiere.appendChild(cellMoy);
+  tableBody.appendChild(ligneMatiere);
 
-  ntRow.appendChild(cellMatiere);
-  ntRow.appendChild(cellMoyenne);
-  tableBody.appendChild(ntRow);
+  for (const note of data.notes) {
+    const ligneNote = document.createElement("tr");
+    const cellType = document.createElement("td");
+    cellType.colSpan = 2;
+    cellType.textContent = note.type + " : " + dot2comma(note.note);
+    
+    ligneNote.appendChild(cellType);
+    tableBody.appendChild(ligneNote);
+  }
 }
 
 newTable.appendChild(tableBody);
-const titre = document.querySelector(".content-header h1");
-titre.insertAdjacentElement("afterend", newTable);
+const oldTable = document.querySelector(".col-sm-12");
+oldTable.insertAdjacentElement("beforebegin", newTable);
 
 
 
