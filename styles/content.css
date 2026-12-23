@@ -1,11 +1,11 @@
-.better-ifc-moyenne {
+.better-ifc-moyenneg {
   font-weight: bold;
   font-size: 1.2em;
   color: #337ab7;
   margin: 10.57px 0px 0px 0px;
 }
 
-.better-ifc-moyenne-classe {
+.better-ifc-moyenneg-classe {
   font-weight: 600;
   font-size: 1.2em;
   color: #3c8dbc;
@@ -14,4 +14,32 @@
 
 .better-ifc-watermark {
   margin-left: 0.25em;
+}
+
+.better-ifc-matiere td {
+  font-weight: bold;
+}
+
+.better-ifc-moy-0 {
+  color: #800000;
+}
+
+.better-ifc-moy-5 {
+  color: #c76515;
+}
+
+.better-ifc-moy-10 {
+  color: #88cb1d;
+}
+
+.better-ifc-moy-15 {
+  color: #1d8a15;
+}
+
+.table-condensed .better-ifc-ligneNote td {
+  padding-left: 2em;
+}
+
+.better-ifc-moy {
+  text-align: right;
 }

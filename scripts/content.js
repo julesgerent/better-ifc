@@ -42,11 +42,11 @@ const moy = totalPoints / totalCoeff;
 const classMoy = totalClassPoints / totalCoeff;
 
 const printMoy = document.createElement("p");
-printMoy.classList.add("better-ifc-moyenne");
+printMoy.classList.add("better-ifc-moyenneg");
 printMoy.textContent = "Moyenne générale : " + dot2comma(moy.toFixed(2));
 
 const classPrintMoy = document.createElement("p");
-classPrintMoy.classList.add("better-ifc-moyenne-classe");
+classPrintMoy.classList.add("better-ifc-moyenneg-classe");
 classPrintMoy.textContent = "Moyenne générale de la classe : " + dot2comma(classMoy.toFixed(2));
 
 const moyLocation = document.querySelector(".dataTables_info");
@@ -99,7 +99,7 @@ for (const row of allRows) {
 // création nouveau tableau classé par matières
 
 const newTable = document.createElement("table");
-newTable.classList.add("table", "table-striped", "table-condensed");
+newTable.classList.add("table", "table-striped", "table-condensed", "dataTable");
 const tableBody = document.createElement("tbody");
 
 for (const [matiere, data] of parMatiere) {
@@ -114,9 +114,22 @@ for (const [matiere, data] of parMatiere) {
 
   // tableau
   const ligneMatiere = document.createElement("tr");
+  ligneMatiere.classList.add("better-ifc-matiere");
   const cellMatiere = document.createElement("td");
   cellMatiere.textContent = matiere;
   const cellMoy = document.createElement("td");
+  if (moy < 5) {
+    cellMoy.classList.add("better-ifc-moy", "better-ifc-moy-0");
+  } else
+  if (moy >= 5 && moy < 10) {
+    cellMoy.classList.add("better-ifc-moy", "better-ifc-moy-5");
+  } else
+  if (moy >= 10 && moy < 15) {
+    cellMoy.classList.add("better-ifc-moy", "better-ifc-moy-10");
+  } else
+  if (moy >= 15) {
+    cellMoy.classList.add("better-ifc-moy", "better-ifc-moy-15");
+  }
   cellMoy.textContent = dot2comma(moy.toFixed(2));
 
   ligneMatiere.appendChild(cellMatiere);
@@ -125,6 +138,8 @@ for (const [matiere, data] of parMatiere) {
 
   for (const note of data.notes) {
     const ligneNote = document.createElement("tr");
+    ligneNote.classList.add("better-ifc-ligneNote");
+
     const cellType = document.createElement("td");
     cellType.colSpan = 2;
     cellType.textContent = note.type + " : " + dot2comma(note.note);
