@@ -5,6 +5,7 @@ console.log("Aucune IA utilisée pour cette extension.");
 // tr = ligne d'un tableau, td = cellule
 
 const table = document.querySelector(".table-notes");
+table.classList.add("better-ifc-hidden");
 const allRows = table.querySelectorAll("tbody tr");
 
 function comma2dot(input) {
@@ -19,8 +20,39 @@ let totalPoints = 0;
 let totalClassPoints = 0;
 let totalCoeff = 0;
 
+////////////////////////////////////////////////////////////////////////////////////////////
+
+
+// switch
+
+const toggleTableLocation = document.querySelector(".box-footer");
+const toggleTableSwitch = document.createElement("input");
+toggleTableSwitch.type = "checkbox";
+toggleTableSwitch.id = "better-ifc-switch";
+toggleTableSwitch.classList.add("better-ifc-switch");
+
+const toggleTableLabel = document.createElement("label");
+toggleTableLabel.htmlFor = "better-ifc-switch";
+toggleTableLabel.classList.remove("label");
+toggleTableLabel.classList.add("better-ifc-switch-label");
+
+toggleTableSwitch.addEventListener("change", function () {
+  table.classList.toggle("better-ifc-hidden");
+  newTable.classList.toggle("better-ifc-hidden");
+});
+
+toggleTableLocation.insertAdjacentElement("afterbegin", toggleTableLabel);
+toggleTableLocation.insertAdjacentElement("afterbegin", toggleTableSwitch);
+
+const switchText = document.createElement("span");
+switchText.textContent = "Afficher le tableau optimisé";
+switchText.classList.add("better-ifc-switch-text");
+toggleTableLabel.insertAdjacentElement("afterend", switchText);
 
 ////////////////////////////////////////////////////////////////////////////////////////////
+
+
+// calcul + affichage moyenennes g
 
 for (const row of allRows) {
     // cellules
@@ -56,6 +88,8 @@ moyLocation.insertAdjacentElement("beforebegin", classPrintMoy);
 ////////////////////////////////////////////////////////////////////////////////////////////
 
 
+// récupération des infos
+
 const parMatiere = new Map();
 
 for (const row of allRows) {
@@ -65,7 +99,7 @@ for (const row of allRows) {
   const dateCell = cells[0];
   const intituleCell = cells[1];
   const matiereCell = cells[2];
-  const typeCell = cells[3]
+  const typeCell = cells[3];
   const noteCell = cells[4];
   const moyclasseCell = cells[5];
   const coeffCell = cells[6];
@@ -96,10 +130,10 @@ for (const row of allRows) {
 }
 
 
-// création nouveau tableau classé par matières
+// affichage nouveau tableau classé par matières
 
 const newTable = document.createElement("table");
-newTable.classList.add("table", "table-striped", "table-condensed", "dataTable");
+newTable.classList.add("table", "table-condensed", "dataTable", "better-ifc-table");
 const tableBody = document.createElement("tbody");
 
 for (const [matiere, data] of parMatiere) {
